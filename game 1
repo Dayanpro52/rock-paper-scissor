@@ -1,0 +1,59 @@
+import random
+
+def get_computer_choice():
+    choices = ["камень", "ножницы", "бумага"]
+    return random.choice(choices)
+
+def determine_winner(player, computer):
+    if player == computer:
+        return "ничья"
+
+    if (player == "камень" and computer == "ножницы") \
+       or (player == "ножницы" and computer == "бумага") \
+       or (player == "бумага" and computer == "камень"):
+        return "игрок"
+    else:
+        return "компьютер"
+
+def main():
+    print("Добро пожаловать в игру Камень-Ножницы-Бумага!")
+    print("Правила:")
+    print("Камень бьет ножницы")
+    print("Ножницы бьют бумагу")
+    print("Бумага бьет камень\n")
+
+    player_score = 0
+    computer_score = 0
+
+    while player_score < 3 and computer_score < 3:
+        player = input("Сделайте выбор (камень / ножницы / бумага): ").lower()
+
+        if player not in ["камень", "ножницы", "бумага"]:
+            print("Ошибка ввода! Попробуйте снова.\n")
+            continue
+
+        computer = get_computer_choice()
+        print(f"Компьютер выбрал: {computer}")
+
+        result = determine_winner(player, computer)
+
+        if result == "игрок":
+            player_score += 1
+            print("Вы выиграли раунд!")
+        elif result == "компьютер":
+            computer_score += 1
+            print("Компьютер выиграл раунд!")
+        else:
+            print("Ничья!")
+
+        print(f"Счёт: Игрок {player_score} — {computer_score} Компьютер\n")
+
+    print("Игра окончена!")
+    print(f"Итоговый счёт: Игрок {player_score} — {computer_score} Компьютер")
+
+    if player_score > computer_score:
+        print("ПОБЕДА! 🎉")
+    else:
+        print("Компьютер победил!")
+
+main()
